@@ -33,4 +33,12 @@ class Post extends Model
     {
         return $this->belongsTo(User::class, 'created_by', 'id');
     }
+
+    /**
+     * status: 1 = published (visible on the site), 0 = hidden.
+     */
+    public function scopePublished($query)
+    {
+        return $query->where('status', 1);
+    }
 }

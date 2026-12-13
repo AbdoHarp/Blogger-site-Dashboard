@@ -57,13 +57,13 @@
                     <h6>Status Mode :</h6>
                     <div class="row">
                         <div class="col-md-3 mb-3">
-                            <label>navbar_status</label>
                             <input type="checkbox" {{ $category->navbar_status == '1' ? 'checked' : '' }}
-                                name="navbar_status">
+                                name="navbar_status" id="navbar_status">
+                            <label for="navbar_status">Show in navbar</label>
                         </div>
                         <div class="col-md-3 mb-3">
-                            <label>status</label>
-                            <input type="checkbox" {{ $category->status == '1' ? 'checked' : '' }} name="status">
+                            <input type="checkbox" {{ $category->status == '1' ? 'checked' : '' }} name="status" id="status">
+                            <label for="status">Published (visible on the site)</label>
                         </div>
                         <div class="col-md-3 mb-3">
                             <button type="submit" class="btn btn-success">Update Category</button>

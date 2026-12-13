@@ -67,8 +67,8 @@
                     <div class="row">
                         <div class="col-md-4">
                             <div class="mb-3">
-                                <label for="">Status</label>
-                                <input type="checkbox" name="status">
+                                <input type="checkbox" name="status" id="status" checked>
+                                <label for="status">Published (visible on the site)</label>
                             </div>
                         </div>
                         <div class="col-md-4">

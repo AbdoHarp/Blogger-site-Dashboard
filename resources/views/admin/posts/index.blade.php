@@ -20,7 +20,16 @@
                 @endif
 
                 <div>
-                    <table id="myDataTable" class="table table-bordered">
+                    <form method="GET" class="row g-2 mb-3">
+                        <div class="col-md-4">
+                            <input type="search" name="search" value="{{ request('search') }}" class="form-control"
+                                placeholder="Search posts by name">
+                        </div>
+                        <div class="col-auto">
+                            <button type="submit" class="btn btn-primary">Search</button>
+                        </div>
+                    </form>
+                    <table class="table table-bordered">
                         <thead>
                             <tr>
                                 <th>ID</th>
@@ -37,7 +46,11 @@
                                     <td>{{ $postitem->id }}</td>
                                     <td>{{ $postitem->category->name ?? '-' }}</td>
                                     <td>{{ $postitem->name }}</td>
-                                    <td>{{ $postitem->status == '1' ? 'Hiddin' : 'Show' }}</td>
+                                    <td>@if ($postitem->status == 1)
+                                            <span class="badge bg-success">Published</span>
+                                        @else
+                                            <span class="badge bg-secondary">Hidden</span>
+                                        @endif</td>
                                     <td>
                                         <a href="{{ url('admin/edit_post/' . $postitem->id) }}"
                                             class="btn btn-success btn-sm">
@@ -56,6 +69,7 @@
                             @endforeach
                         </tbody>
                     </table>
+                    {{ $posts->links() }}
                 </div>
             </div>
         </div>

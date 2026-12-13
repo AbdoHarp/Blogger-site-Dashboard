@@ -56,12 +56,12 @@
                     <h6>Status Mode :</h6>
                     <div class="row">
                         <div class="col-md-3 mb-3">
-                            <label>navbar_status</label>
-                            <input type="checkbox" name="navbar_status">
+                            <input type="checkbox" name="navbar_status" id="navbar_status">
+                            <label for="navbar_status">Show in navbar</label>
                         </div>
                         <div class="col-md-3 mb-3">
-                            <label>status</label>
-                            <input type="checkbox" name="status">
+                            <input type="checkbox" name="status" id="status" checked>
+                            <label for="status">Published (visible on the site)</label>
                         </div>
                         <div class="col-md-3 mb-3">
                             <button type="submit" class="btn btn-success">Save Category</button>

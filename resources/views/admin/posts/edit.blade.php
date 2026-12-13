@@ -71,8 +71,8 @@
                     <div class="row">
                         <div class="col-md-4">
                             <div class="mb-3">
-                                <label for="">Status</label>
-                                <input type="checkbox" {{ $posts->status == '1' ? 'checked' : '' }} name="status">
+                                <input type="checkbox" {{ $posts->status == '1' ? 'checked' : '' }} name="status" id="status">
+                                <label for="status">Published (visible on the site)</label>
                             </div>
                         </div>
                         <div class="col-md-4">

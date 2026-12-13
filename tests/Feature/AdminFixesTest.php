@@ -33,7 +33,7 @@ class AdminFixesTest extends TestCase
             'mate_description' => 'd',
             'mate_keyword' => 'k',
             'navbar_status' => 0,
-            'status' => 0,
+            'status' => 1,
             'created_by' => $by->id,
         ], $overrides));
     }
@@ -49,7 +49,7 @@ class AdminFixesTest extends TestCase
             'meta_title' => 'mt',
             'meta_description' => 'md',
             'meta_keyword' => 'mk',
-            'status' => 0,
+            'status' => 1,
             'created_by' => $by->id,
         ], $overrides));
     }

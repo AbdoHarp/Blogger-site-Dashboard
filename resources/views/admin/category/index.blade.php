@@ -20,7 +20,16 @@
                 @endif
 
                 <div>
-                    <table id="myDataTable" class="table table-bordered">
+                    <form method="GET" class="row g-2 mb-3">
+                        <div class="col-md-4">
+                            <input type="search" name="search" value="{{ request('search') }}" class="form-control"
+                                placeholder="Search categories by name">
+                        </div>
+                        <div class="col-auto">
+                            <button type="submit" class="btn btn-primary">Search</button>
+                        </div>
+                    </form>
+                    <table class="table table-bordered">
                         <thead>
                             <tr>
                                 <th>ID</th>
@@ -42,7 +51,11 @@
                                                 height="80px" />
                                         @endif
                                     </td>
-                                    <td>{{ $categitem->status == '1' ? 'Hiddin' : 'Show' }}</td>
+                                    <td>@if ($categitem->status == 1)
+                                            <span class="badge bg-success">Published</span>
+                                        @else
+                                            <span class="badge bg-secondary">Hidden</span>
+                                        @endif</td>
                                     <td>
                                         <a href="{{ url('admin/edit_category/' . $categitem->id) }}"
                                             class="btn btn-success btn-sm">
@@ -61,6 +74,7 @@
                             @endforeach
                         </tbody>
                     </table>
+                    {{ $category->links() }}
                 </div>
             </div>
         </div>

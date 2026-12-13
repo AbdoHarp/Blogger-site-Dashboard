@@ -16,7 +16,11 @@ class CategoryController extends Controller
 
     public function index()
     {
-        $category = Category::all();
+        $category = Category::query()
+            ->when(request('search'), fn ($q, $search) => $q->where('name', 'like', '%' . $search . '%'))
+            ->latest()
+            ->paginate(15)
+            ->withQueryString();
         return view('admin/category/index', compact('category'));
     }
 
