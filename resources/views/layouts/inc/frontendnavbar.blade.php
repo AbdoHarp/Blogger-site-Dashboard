@@ -11,7 +11,13 @@
         <div class="collapse navbar-collapse p-2" id="navbarSupportedContent">
             <!-- Left Side Of Navbar -->
             <ul class="navbar-nav me-auto">
-
+                @foreach ($navbar_categories as $navbar_category)
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url('tutorial/' . $navbar_category->slug) }}">
+                            {{ $navbar_category->name }}
+                        </a>
+                    </li>
+                @endforeach
             </ul>
 
             <!-- Right Side Of Navbar -->
@@ -38,12 +44,15 @@
                     @endif
                 @else
                     <li class="nav-item dropdown">
-                        <a id="navbarDropdown btn btn-dark"class="nav-link dropdown-toggle .text-light" href="#"
-                            role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false" v-pre>
+                        <a id="navbarDropdown" class="nav-link dropdown-toggle text-light" href="#"
+                            role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                             {{ Auth::user()->name }}
                         </a>
 
                         <div class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+                            @if (Auth::user()->role_as == 1)
+                                <a class="dropdown-item" href="{{ url('admin/dashboard') }}">{{ __('Dashboard') }}</a>
+                            @endif
                             <a class="dropdown-item" href="{{ route('logout') }}"
                                 onclick="event.preventDefault();
                                              document.getElementById('logout-form').submit();">
@@ -65,7 +74,7 @@
     <div class="container">
         <div class="row">
             <div class="col-md-3">
-                <img src="{{ asset('asstes/image/kisspng-blogger-computer-icons-logo-blogger-logo-icon-svg-5ab0b44368f7a6.32030214152152992343.png') }}"
+                <img src="{{ asset('assets/image/kisspng-blogger-computer-icons-logo-blogger-logo-icon-svg-5ab0b44368f7a6.32030214152152992343.png') }}"
                     class="w-100" alt="logo" />
             </div>
             <div class="col-md-9 my-auto">

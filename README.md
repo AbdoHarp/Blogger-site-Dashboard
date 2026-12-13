@@ -1,66 +1,88 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Blogger Site Dashboard
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A blog built with Laravel 12: a public site for reading tutorials, and an admin dashboard to manage categories, posts and users.
 
-## About Laravel
+## Features
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **Public site:** home page with categories and latest posts, category pages (10 posts per page), post pages with an optional YouTube video, and an About page.
+- **Admin dashboard** (`/admin/dashboard`):
+  - Categories, posts and users, each list paginated (15 per page) and searchable.
+  - Rich-text editor (Summernote). Images added in the editor are uploaded to `public/uploads/posts`.
+  - **Published** checkbox on posts and categories. Unticked means hidden from the site.
+  - **Show in navbar** checkbox on categories, to list them in the site's top menu.
+- **Security:** post content is cleaned with HTMLPurifier (see `config/purifier.php`), deletes use `DELETE` requests with CSRF protection, uploads are checked by file type and size, and admins cannot delete or demote themselves.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Requirements
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- PHP 8.2 or newer, with the `mbstring`, `pdo_mysql` (or `pdo_sqlite`) and `fileinfo` extensions
+- Composer
+- MySQL / MariaDB (or SQLite)
+- Node.js 20+ (only needed to rebuild the Vite assets)
 
-## Learning Laravel
+## Installation
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+```bash
+git clone https://github.com/AbdoHarp/Blogger-site-Dashboard.git
+cd Blogger-site-Dashboard
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+composer install
+cp .env.example .env
+php artisan key:generate
+```
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains over 2000 video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Edit `.env` and set:
 
-## Laravel Sponsors
+- `APP_NAME` and `APP_DESCRIPTION`. They are shown on the home page, the footer and the About page.
+- `APP_URL`
+- The `DB_*` settings for your database
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the Laravel [Patreon page](https://patreon.com/taylorotwell).
+Then create the tables and the first admin account:
 
-### Premium Partners
+```bash
+php artisan migrate
+php artisan app:make-admin you@example.com
+```
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Cubet Techno Labs](https://cubettech.com)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[Many](https://www.many.co.uk)**
-- **[Webdock, Fast VPS Hosting](https://www.webdock.io/en)**
-- **[DevSquad](https://devsquad.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[OP.GG](https://op.gg)**
-- **[WebReinvent](https://webreinvent.com/?utm_source=laravel&utm_medium=github&utm_campaign=patreon-sponsors)**
-- **[Lendio](https://lendio.com)**
+`app:make-admin` asks for a name and a password. If a user with that email already exists, it gives them admin rights instead.
 
-## Contributing
+Run the site locally:
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+php artisan serve
+```
 
-## Code of Conduct
+Open http://localhost:8000 for the site and http://localhost:8000/login to sign in to the dashboard.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Deploying an update
 
-## Security Vulnerabilities
+```bash
+git pull
+composer install --no-dev --optimize-autoloader
+php artisan migrate --force
+php artisan config:cache
+php artisan route:cache
+php artisan view:cache
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Uploaded images live in `public/uploads/category` and `public/uploads/posts`. Git does not track them, so back these folders up together with the database.
 
-## License
+## Tests
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```bash
+php artisan test
+```
+
+The tests use an in-memory SQLite database, so they do not touch your real data. They also run on GitHub Actions for every push and pull request (`.github/workflows/tests.yml`).
+
+## Project structure
+
+| Path | Contents |
+|---|---|
+| `app/Http/Controllers/Admin` | Dashboard, categories, posts, users, editor image upload |
+| `app/Http/Controllers/Frontend` | Public pages |
+| `app/Http/Requests` | Validation for the category and post forms |
+| `app/Console/Commands/MakeAdmin.php` | `php artisan app:make-admin` |
+| `config/purifier.php` | Which HTML tags post content may contain |
+| `resources/views/admin` | Dashboard pages |
+| `resources/views/frontend` | Public pages |
+| `public/assets` | CSS, JS and images used by the layouts |

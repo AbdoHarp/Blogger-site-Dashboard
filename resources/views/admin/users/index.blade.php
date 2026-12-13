@@ -1,11 +1,13 @@
 @extends('layouts.admin')
 
+@section('title', 'Users')
+
 @section('content')
     <div class="container-fluid px-4 mt-3 mb-3">
 
         <div class="card">
             <div class="card-header">
-                <h4>View Posts
+                <h4>View Users
                     <a href="{{ url('/admin/add_users') }}" class="btn btn-success btn-sm float-end">
                         Add User
                     </a>
@@ -34,7 +36,7 @@
                             <tr>
                                 <th>ID</th>
                                 <th>User Name</th>
-                                <th>User E_mail</th>
+                                <th>Email</th>
                                 <th>Type</th>
                                 <th>Edit</th>
                                 <th>Delete</th>

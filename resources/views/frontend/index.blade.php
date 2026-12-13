@@ -1,15 +1,14 @@
 @extends('layouts.app')
 
-@section('title', 'Funda of Web it Blogging Website')
-@section('meta_description', 'Funda of Web it Blogging Website')
-@section('meta_keyword', 'Funda of Web it Blogging Website')
+@section('title', config('app.name'))
+@section('meta_description', config('app.description'))
 
 @section('content')
     <div class="container">
         <div class="bg-secondary py-5">
             <div class="container">
                 <div class="row">
-                    <div class="col-mb-12">
+                    <div class="col-md-12">
                         <div class="owl-carousel category-carousel owl-theme">
                             @foreach ($all_category as $all_cate_item)
                                 <div class="item">
@@ -44,16 +43,9 @@
         <div class="container">
             <div class="row">
                 <div class="col-md-12">
-                    <h4>Abdelrahman Of Web It </h4>
+                    <h4>{{ config('app.name') }}</h4>
                     <div class="underline"></div>
-                    <p>
-                        Lorem, ipsum dolor sit amet consectetur adipisicing elit. Quaerat temporibus molestias quia
-                        debitis tempora reprehenderit nulla! Voluptate dolor esse facere debitis quasi voluptatibus
-                        praesentium aspernatur dignissimos. Facere unde aliquid eum?
-                        Lorem, ipsum dolor sit amet consectetur adipisicing elit. Quaerat temporibus molestias quia
-                        debitis tempora reprehenderit nulla! Voluptate dolor esse facere debitis quasi voluptatibus
-                        praesentium aspernatur dignissimos. Facere unde aliquid eum?
-                    </p>
+                    <p>{{ config('app.description') }}</p>
 
                 </div>
             </div>
@@ -65,7 +57,7 @@
         <div class="container">
             <div class="row">
                 <div class="col-md-12">
-                    <h4>All Categorys List </h4>
+                    <h4>All Categories</h4>
                     <div class="underline"></div>
                 </div>
                 @foreach ($all_category as $all_cateitem)

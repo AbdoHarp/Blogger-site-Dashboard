@@ -28,6 +28,13 @@ return [
     |
     */
 
+    /*
+    | Short description of the blog, shown on the home page, the footer and
+    | the About page, and used as the default meta description.
+    */
+
+    'description' => env('APP_DESCRIPTION', 'Tutorials and articles about web development.'),
+
     'env' => env('APP_ENV', 'production'),
 
     /*

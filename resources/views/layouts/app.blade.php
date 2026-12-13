@@ -8,8 +8,8 @@
     <!-- CSRF Token -->
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>@yield('title')</title>
-    <meta name="description" content="@yield('meta_description')">
+    <title>@yield('title', config('app.name'))</title>
+    <meta name="description" content="@yield('meta_description', config('app.description'))">
     <meta name="keywords" content="@yield('meta_keyword')">
     <meta name="author" content="Abdelrahman of Web it">
 
@@ -19,10 +19,10 @@
     <link href="https://fonts.bunny.net/css?family=Nunito" rel="stylesheet">
 
     <!-- Scripts -->
-    <link rel="stylesheet" href="{{ asset('asstes/css/styles.css') }}">
-    <link rel="stylesheet" href="{{ asset('asstes/css/custom.css') }}">
-    <link rel="stylesheet" href="{{ asset('asstes/css/owl.carousel.min.css') }}">
-    <link rel="stylesheet" href="{{ asset('asstes/css/owl.theme.default.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/styles.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/custom.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/owl.carousel.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/owl.theme.default.min.css') }}">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-Zenh87qX5JnK2Jl0vWa8Ck2rdkQ2Bzep5IDxbcnCeuOxjzrPF/et3URy9Bv1WTRi" crossorigin="anonymous">
 
@@ -41,10 +41,10 @@
         @include('layouts/inc/frontendfooter')
     </div>
 
-    <script src="{{ asset('asstes/js/bootstrap.bundle.min.js') }}"></script>
-    <script src="{{ asset('asstes/js/jquery-3.6.0.min.js') }}"></script>
-    <script src="{{ asset('asstes/js/scripts.js') }}"></script>
-    <script src="{{ asset('asstes/js/owl.carousel.min.js') }}"></script>
+    <script src="{{ asset('assets/js/bootstrap.bundle.min.js') }}"></script>
+    <script src="{{ asset('assets/js/jquery-3.6.0.min.js') }}"></script>
+    <script src="{{ asset('assets/js/scripts.js') }}"></script>
+    <script src="{{ asset('assets/js/owl.carousel.min.js') }}"></script>
     <script>
         $('.category-carousel').owlCarousel({
             loop: true,

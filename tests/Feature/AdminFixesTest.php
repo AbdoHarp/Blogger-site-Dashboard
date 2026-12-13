@@ -29,9 +29,9 @@ class AdminFixesTest extends TestCase
             'slug' => 'laravel',
             'description' => 'desc',
             'image' => null,
-            'mate_title' => 't',
-            'mate_description' => 'd',
-            'mate_keyword' => 'k',
+            'meta_title' => 't',
+            'meta_description' => 'd',
+            'meta_keyword' => 'k',
             'navbar_status' => 0,
             'status' => 1,
             'created_by' => $by->id,
@@ -94,7 +94,7 @@ class AdminFixesTest extends TestCase
         $admin = $this->admin();
         $this->actingAs($admin)->post('/admin/add_category', [
             'name' => 'PHP', 'slug' => 'php', 'description' => 'd',
-            'mate_title' => 't', 'mate_description' => 'd', 'mate_keyword' => 'k',
+            'meta_title' => 't', 'meta_description' => 'd', 'meta_keyword' => 'k',
         ])->assertRedirect('admin/category');
         $this->assertDatabaseHas('categories', ['slug' => 'php', 'image' => null]);
     }
@@ -184,7 +184,7 @@ class AdminFixesTest extends TestCase
     {
         $admin = $this->admin();
         $fields = ['name' => 'PHP', 'slug' => 'php', 'description' => 'd',
-            'mate_title' => 't', 'mate_description' => 'd', 'mate_keyword' => 'k'];
+            'meta_title' => 't', 'meta_description' => 'd', 'meta_keyword' => 'k'];
 
         $this->actingAs($admin)->post('/admin/add_category', $fields + [
             'image' => \Illuminate\Http\UploadedFile::fake()->image('a.png'),
@@ -210,7 +210,7 @@ class AdminFixesTest extends TestCase
         $admin = $this->admin();
         $this->actingAs($admin)->post('/admin/add_category', [
             'name' => 'PHP', 'slug' => 'php', 'description' => 'd',
-            'mate_title' => 't', 'mate_description' => 'd', 'mate_keyword' => 'k',
+            'meta_title' => 't', 'meta_description' => 'd', 'meta_keyword' => 'k',
             'image' => \Illuminate\Http\UploadedFile::fake()->create('shell.php', 1, 'application/x-php'),
         ])->assertSessionHasErrors('image');
         $this->assertDatabaseMissing('categories', ['slug' => 'php']);

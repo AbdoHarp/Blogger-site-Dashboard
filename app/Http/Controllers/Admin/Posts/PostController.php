@@ -24,7 +24,7 @@ class PostController extends Controller
 
     public function create()
     {
-        $category = Category::published()->get();
+        $category = Category::orderBy('name')->get();
         return view('admin/posts/create', compact('category'));
     }
     public function store(PostFormRequest $request)
@@ -49,7 +49,7 @@ class PostController extends Controller
     public function edit($post_id)
     {
         $posts = Post::findOrFail($post_id);
-        $category = Category::published()->get();
+        $category = Category::orderBy('name')->get();
         return view('admin/posts/edit', compact('posts', 'category'));
     }
 

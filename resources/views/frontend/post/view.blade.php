@@ -23,6 +23,13 @@
                             {!! clean($post->description) !!}
                         </div>
                     </div>
+                    @if ($post->youtube_embed_url)
+                        <div class="ratio ratio-16x9 mt-4">
+                            <iframe src="{{ $post->youtube_embed_url }}" title="{{ $post->name }}"
+                                allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                allowfullscreen loading="lazy"></iframe>
+                        </div>
+                    @endif
                 </div>
                 <div class="col-md-4">
                     <div class="border p-2">

@@ -17,3 +17,9 @@ yarn-error.log
 /.fleet
 /.idea
 /.vscode
+/public/uploads/*
+!/public/uploads/category/
+!/public/uploads/posts/
+/public/uploads/category/*
+/public/uploads/posts/*
+!/public/uploads/*/.gitkeep

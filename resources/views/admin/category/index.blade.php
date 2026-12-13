@@ -1,11 +1,13 @@
 @extends('layouts.admin')
 
+@section('title', 'Categories')
+
 @section('content')
     <div class="container-fluid px-4 mt-3 mb-3">
 
         <div class="card">
             <div class="card-header">
-                <h4>View Category
+                <h4>View Categories
                     <a href="{{ url('/admin/add_category') }}" class="btn btn-success btn-sm float-end">
                         Add Category
                     </a>

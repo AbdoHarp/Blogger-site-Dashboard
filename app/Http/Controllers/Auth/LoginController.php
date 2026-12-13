@@ -30,7 +30,7 @@ class LoginController extends Controller
     protected function authenticated()
     {
         if (Auth::user()->role_as == '1') {
-            return redirect('/admin/dashboard')->with('message', 'welcome to Dashboard');
+            return redirect('/admin/dashboard')->with('message', 'Welcome to the dashboard');
         } else {
             return redirect('/home')->with('status', 'Logged In Successfully');
         }

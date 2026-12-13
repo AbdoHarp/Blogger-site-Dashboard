@@ -28,7 +28,7 @@ class StatusAndPaginationTest extends TestCase
     {
         return Category::create([
             'name' => ucfirst($slug), 'slug' => $slug, 'description' => 'd',
-            'mate_title' => 't', 'mate_description' => 'd', 'mate_keyword' => 'k',
+            'meta_title' => 't', 'meta_description' => 'd', 'meta_keyword' => 'k',
             'navbar_status' => 0, 'status' => $status, 'created_by' => $this->admin->id,
         ]);
     }

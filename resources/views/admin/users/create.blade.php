@@ -2,9 +2,6 @@
 @section('title', 'Add User')
 
 @section('content')
-    {{-- <div>
-        <livewire:admin.product.index />
-    </div> --}}
     <div class="row">
         <div class="col-md-12">
             <div class="card">
@@ -34,11 +31,11 @@
 
                             <div class="col-md-6 mb-3">
                                 <label>User Name</label>
-                                <input type="text" name="name" class="form-control">
+                                <input type="text" name="name" class="form-control" value="{{ old('name') }}">
                             </div>
                             <div class="col-md-6 mb-3">
                                 <label>Email</label><br />
-                                <input name="email" type="email" class="form-control">
+                                <input name="email" type="email" class="form-control" value="{{ old('email') }}">
                             </div>
                             <div class="col-md-6 mb-3">
                                 <label>Password</label><br />
@@ -48,8 +45,8 @@
                                 <label>Select Role</label>
                                 <select name="role_as" class="form-control">
                                     <option value="">select Role</option>
-                                    <option value="0">User</option>
-                                    <option value="1">Admin</option>
+                                    <option value="0" @selected(old('role_as') === '0')>User</option>
+                                    <option value="1" @selected(old('role_as') === '1')>Admin</option>
                                 </select>
                             </div>
                             <div class="col-md-12 text-end">

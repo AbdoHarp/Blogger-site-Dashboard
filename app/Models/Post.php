@@ -41,4 +41,28 @@ class Post extends Model
     {
         return $query->where('status', 1);
     }
+
+    /**
+     * Extract the YouTube video id from whatever was saved in yt_iframe:
+     * a watch/share/shorts/embed URL, or a full <iframe> embed code.
+     */
+    public static function youtubeId(?string $value): ?string
+    {
+        if (!$value) {
+            return null;
+        }
+        $pattern = '~(?:youtube(?:-nocookie)?\.com/(?:watch\?(?:[^"\'\s]*&)?v=|embed/|shorts/|live/|v/)|youtu\.be/)([A-Za-z0-9_-]{11})~';
+
+        return preg_match($pattern, $value, $m) ? $m[1] : null;
+    }
+
+    /**
+     * Safe embed URL built from the video id only (never the raw input).
+     */
+    public function getYoutubeEmbedUrlAttribute(): ?string
+    {
+        $id = self::youtubeId($this->yt_iframe);
+
+        return $id ? 'https://www.youtube-nocookie.com/embed/' . $id : null;
+    }
 }
