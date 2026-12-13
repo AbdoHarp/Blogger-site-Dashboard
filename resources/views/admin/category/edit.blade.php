@@ -1,4 +1,4 @@
-@extends('layouts.Admin')
+@extends('layouts.admin')
 
 @section('content')
     <div class="container-fluid px-4 mt-3 mb-3">
@@ -35,8 +35,10 @@
                     </div>
                     <div class="mb-3">
                         <label>Image</label>
-                        <input type="file" required class="form-control" name="image"><br>
-                        <img src="{{ asset($category->image) }}" alt="img" width="80px" height="80px" />
+                        <input type="file" class="form-control" name="image"><br>
+                        @if ($category->image)
+                            <img src="{{ asset($category->image) }}" alt="img" width="80px" height="80px" />
+                        @endif
                     </div>
 
                     <h6>SED Tags :</h6>

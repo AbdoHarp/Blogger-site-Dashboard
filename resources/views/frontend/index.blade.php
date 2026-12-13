@@ -15,7 +15,9 @@
                                 <div class="item">
                                     <a href="{{ url('tutorial/' . $all_cate_item->slug) }}" class="text-decoration-none">
                                         <div class="card">
-                                            <img src="{{ asset($all_cate_item->image) }}" alt="img">
+                                            @if ($all_cate_item->image)
+                                                <img src="{{ asset($all_cate_item->image) }}" alt="img">
+                                            @endif
                                             <div class="card-body text-center">
                                                 <h5 class="text-dark">{{ $all_cate_item->name }}</h5>
                                             </div>
@@ -94,7 +96,7 @@
                                 <h4 class="text-dark">{{ $latest_post_item->name }}</h4>
                             </a>
                             <span class="ms-3">Posted
-                                On : {{ $latest_post_item->category->created_at->format('d-m-Y') }}</span>
+                                On : {{ $latest_post_item->created_at->format('d-m-Y') }}</span>
                         </div>
                     @endforeach
                 </div>
