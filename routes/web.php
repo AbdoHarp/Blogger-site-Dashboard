@@ -44,7 +44,7 @@ Route::prefix('admin')->middleware(['auth', 'theAdmin'])->group(function () {
         Route::post('/add_category', 'store');
         Route::get('/edit_category/{category_id}', 'edit');
         Route::put('/edit_category/{category_id}', 'update');
-        Route::get('/delete_category/{category_id}', 'destroy');
+        Route::delete('/delete_category/{category_id}', 'destroy');
     });
     Route::controller(PostController::class)->group(function () {
         Route::get('/post', 'index');
@@ -52,7 +52,7 @@ Route::prefix('admin')->middleware(['auth', 'theAdmin'])->group(function () {
         Route::post('/add_post', 'store');
         Route::get('/edit_post/{post_id}', 'edit');
         Route::put('/edit_post/{post_id}', 'update');
-        Route::get('/delete_post/{post_id}', 'destroy');
+        Route::delete('/delete_post/{post_id}', 'destroy');
     });
     Route::controller(UsersController::class)->group(function () {
         Route::get('/users', 'index');
@@ -60,7 +60,7 @@ Route::prefix('admin')->middleware(['auth', 'theAdmin'])->group(function () {
         Route::post('/add_users', 'store');
         Route::get('/edit_users/{users_id}', 'edit');
         Route::put('/edit_users/{users_id}', 'update');
-        Route::get('/delete_users/{users_id}', 'destroy');
+        Route::delete('/delete_users/{users_id}', 'destroy');
     });
 });
 

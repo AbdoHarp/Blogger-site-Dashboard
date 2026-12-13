@@ -5,13 +5,15 @@ namespace App\Http\Controllers\Admin\categories;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\CategoryFormRequest;
 use App\Models\Category;
-use Illuminate\Support\Facades\File;
-use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
 
-class CategoryController  extends Controller
+class CategoryController extends Controller
 {
+    private const UPLOAD_PATH = 'uploads/category/';
+
     public function index()
     {
         $category = Category::all();
@@ -22,6 +24,7 @@ class CategoryController  extends Controller
     {
         return view('admin/category/create');
     }
+
     public function store(CategoryFormRequest $request)
     {
         $data = $request->validated();
@@ -29,13 +32,8 @@ class CategoryController  extends Controller
         $category->name = $data['name'];
         $category->slug = Str::slug($data['slug']);
         $category->description = $data['description'];
-        $uploadpath = 'uploads/category/';
         if ($request->hasFile('image')) {
-            $file = $request->file('image');
-            $ext = $file->getClientOriginalExtension();
-            $filename = time() . '.' . $ext;
-            $file->move('uploads/category/', $filename);
-            $category->image = $uploadpath . $filename;
+            $category->image = $this->uploadImage($request->file('image'));
         }
         $category->mate_title = $data['mate_title'];
         $category->mate_description = $data['mate_description'];
@@ -49,53 +47,65 @@ class CategoryController  extends Controller
 
     public function edit($category_id)
     {
-        $category = Category::find($category_id);
+        $category = Category::findOrFail($category_id);
         return view('admin/category/edit', compact('category'));
     }
 
     public function update(CategoryFormRequest $request, $category_id)
     {
         $data = $request->validated();
-        $category = Category::find($category_id);
+        $category = Category::findOrFail($category_id);
         $category->name = $data['name'];
         $category->slug = Str::slug($data['slug']);
         $category->description = $data['description'];
         if ($request->hasFile('image')) {
-            // update image
-            $uploadpath = 'uploads/category/';
-            $destination = 'uploads/category/' . $category->image;
-            if (File::exists($destination)) {
-                File::delete($destination);
-            }
-            $file = $request->file('image');
-            $ext = $file->getClientOriginalExtension();
-            $filename = time() . '.' . $ext;
-            $file->move('uploads/category/', $filename);
-            $category->image = $uploadpath . $filename;
+            $this->deleteImage($category->image);
+            $category->image = $this->uploadImage($request->file('image'));
         }
         $category->mate_title = $data['mate_title'];
         $category->mate_description = $data['mate_description'];
         $category->mate_keyword = $data['mate_keyword'];
         $category->navbar_status = $request->navbar_status == true ? '1' : '0';
         $category->status = $request->status == true ? '1' : '0';
-        $category->created_by = Auth::user()->id;
         $category->update();
         return redirect('admin/category')->with('message', 'Category Updated Successfully');
     }
 
     public function destroy($category_id)
     {
-        $category = category::find($category_id);
-        if ($category) {
-            $destination = 'uploads/category/' . $category->image;
-            if (File::exists($destination)) {
-                File::delete($destination);
-            }
-            // $category->post()->delete();
-            $category->delete();
-            return redirect('admin/category')->with('message', 'Category Deleted With its posts Successfuly');
-        } else {
+        $category = Category::find($category_id);
+        if (!$category) {
             return redirect('admin/category')->with('message', 'No Category id found');
+        }
+
+        $this->deleteImage($category->image);
+        $category->post()->delete();
+        $category->delete();
+        return redirect('admin/category')->with('message', 'Category Deleted With its posts Successfuly');
+    }
+
+    /**
+     * Store the uploaded image under public/uploads/category with a random
+     * name and an extension guessed from the file contents (not the client).
+     */
+    private function uploadImage(UploadedFile $file): string
+    {
+        $filename = $file->hashName();
+        $file->move(public_path(self::UPLOAD_PATH), $filename);
+        return self::UPLOAD_PATH . $filename;
+    }
+
+    /**
+     * $path is stored relative to public/, e.g. "uploads/category/abc.jpg".
+     */
+    private function deleteImage(?string $path): void
+    {
+        if (!$path || !str_starts_with($path, self::UPLOAD_PATH)) {
+            return;
+        }
+        $fullPath = public_path($path);
+        if (File::exists($fullPath)) {
+            File::delete($fullPath);
         }
     }
 }

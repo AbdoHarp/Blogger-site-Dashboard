@@ -5,7 +5,9 @@ namespace App\Http\Controllers\Admin\User;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\Rule;
 
 class UsersController extends Controller
 {
@@ -22,11 +24,11 @@ class UsersController extends Controller
 
     public function store(Request $request)
     {
-        $validated = $request->validate([
+        $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
             'password' => ['required', 'string', 'min:8'],
-            'role_as' => ['required', 'integer'],
+            'role_as' => ['required', 'integer', Rule::in([0, 1])],
         ]);
         User::create([
             'name' => $request->name,
@@ -35,34 +37,48 @@ class UsersController extends Controller
             'role_as' => $request->role_as
         ]);
 
-        return redirect('admin/users')->with('message', 'User Added Successfully');;
+        return redirect('admin/users')->with('message', 'User Added Successfully');
     }
 
     public function edit($user_id)
     {
-        $editusers = User::find($user_id);
+        $editusers = User::findOrFail($user_id);
         return view('admin/users/edit', compact('editusers'));
     }
 
     public function update(Request $request, $user_id)
     {
-        $validated = $request->validate([
+        $request->validate([
             'name' => ['required', 'string', 'max:255'],
-            'password' => ['required', 'string', 'min:8'],
-            'role_as' => ['required', 'integer'],
+            'password' => ['nullable', 'string', 'min:8'],
+            'role_as' => ['required', 'integer', Rule::in([0, 1])],
         ]);
-        User::findOrFail($user_id)->update([
+        $user = User::findOrFail($user_id);
+
+        // An admin must not remove their own admin role and lock themselves out.
+        if ($user->id === Auth::id() && (int) $request->role_as !== 1) {
+            return redirect('admin/users')->with('message', 'You cannot remove your own admin role');
+        }
+
+        $attributes = [
             'name' => $request->name,
-            'password' => Hash::make($request['password']),
-            'role_as' => $request->role_as
-        ]);
-        return redirect('admin/users')->with('message', 'User Added Successfully');;
+            'role_as' => $request->role_as,
+        ];
+        if ($request->filled('password')) {
+            $attributes['password'] = Hash::make($request->password);
+        }
+        $user->update($attributes);
+
+        return redirect('admin/users')->with('message', 'User Updated Successfully');
     }
 
     public function destroy($user_id)
     {
         $user = User::findOrFail($user_id);
+        if ($user->id === Auth::id()) {
+            return redirect('admin/users')->with('message', 'You cannot delete your own account');
+        }
         $user->delete();
-        return redirect('admin/users')->with('message', 'User Deleted Successfully');;
+        return redirect('admin/users')->with('message', 'User Deleted Successfully');
     }
 }

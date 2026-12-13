@@ -37,7 +37,9 @@ class CategoryFormRequest extends FormRequest
             ],
             'image' => [
                 'nullable',
-                'image:jpeg,jpg,png'
+                'image',
+                'mimes:jpeg,jpg,png',
+                'max:2048'
             ],
             'mate_title' => [
                 'required',

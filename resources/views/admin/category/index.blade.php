@@ -1,4 +1,4 @@
-@extends('layouts.Admin')
+@extends('layouts.admin')
 
 @section('content')
     <div class="container-fluid px-4 mt-3 mb-3">
@@ -37,8 +37,10 @@
                                     <td>{{ $categitem->id }}</td>
                                     <td>{{ $categitem->name }}</td>
                                     <td>
-                                        <img src="{{ asset($categitem->image) }}" alt="img" width="80px"
-                                            height="80px" />
+                                        @if ($categitem->image)
+                                            <img src="{{ asset($categitem->image) }}" alt="img" width="80px"
+                                                height="80px" />
+                                        @endif
                                     </td>
                                     <td>{{ $categitem->status == '1' ? 'Hiddin' : 'Show' }}</td>
                                     <td>
@@ -48,10 +50,12 @@
                                         </a>
                                     </td>
                                     <td>
-                                        <a href="{{ url('admin/delete_category/' . $categitem->id) }}"
-                                            class="btn btn-danger btn-sm">
-                                            Delete
-                                        </a>
+                                        <form action="{{ url('admin/delete_category/' . $categitem->id) }}" method="POST"
+                                            onsubmit="return confirm('Are you sure you want to delete this?');">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                                        </form>
                                     </td>
                                 </tr>
                             @endforeach

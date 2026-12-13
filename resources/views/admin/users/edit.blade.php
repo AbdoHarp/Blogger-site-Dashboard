@@ -1,4 +1,4 @@
-@extends('layouts/Admin')
+@extends('layouts.admin')
 
 @section('title', 'Update User')
 
@@ -35,7 +35,7 @@
                         <input type="text" readonly value="{{ $editusers->email }}" class="form-control" name="email">
                     </div>
                     <div class=" mb-3">
-                        <label>Password</label><br />
+                        <label>Password</label> <small class="text-muted">(leave empty to keep the current password)</small><br />
                         <input name="password" type="password" class="form-control">
                     </div>
                     <div class=" mb-3">

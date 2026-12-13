@@ -18,8 +18,8 @@ class Post extends Model
         'description',
         "yt_iframe",
         'meta_title',
-        'mate_description',
-        'mate_keyword',
+        'meta_description',
+        'meta_keyword',
         'status',
         'created_by',
     ];

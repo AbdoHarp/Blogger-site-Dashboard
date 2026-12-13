@@ -1,4 +1,4 @@
-@extends('layouts/Admin')
+@extends('layouts.admin')
 
 @section('title', 'Add Post')
 
@@ -52,7 +52,7 @@
                     </div>
                     <div class="mb-3">
                         <label for=""> Iframe Link</label>
-                        <input type="text" value="{{ $posts->name }}" class="form-control" name="yt_iframe">
+                        <input type="text" value="{{ $posts->yt_iframe }}" class="form-control" name="yt_iframe">
                     </div>
                     <h4>SEO Tags</h4>
                     <div class="mb-3">

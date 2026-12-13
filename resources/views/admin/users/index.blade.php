@@ -1,4 +1,4 @@
-@extends('layouts.Admin')
+@extends('layouts.admin')
 
 @section('content')
     <div class="container-fluid px-4 mt-3 mb-3">
@@ -45,10 +45,12 @@
                                         </a>
                                     </td>
                                     <td>
-                                        <a href="{{ url('admin/delete_users/' . $usersitem->id) }}"
-                                            class="btn btn-danger btn-sm">
-                                            Delete
-                                        </a>
+                                        <form action="{{ url('admin/delete_users/' . $usersitem->id) }}" method="POST"
+                                            onsubmit="return confirm('Are you sure you want to delete this?');">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                                        </form>
                                     </td>
                                 </tr>
                             @endforeach
