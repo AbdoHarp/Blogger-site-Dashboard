@@ -1,9 +1,9 @@
 @extends('layouts.app')
 
 
-@section('title', "$category->mate_title")
-@section('meta_description', "$category->mate_description")
-@section('meta_keyword', "$category->mate_keyword")
+@section('title', "$category->meta_title")
+@section('meta_description', "$category->meta_description")
+@section('meta_keyword', "$category->meta_keyword")
 
 
 @section('content')
@@ -35,6 +35,9 @@
                             </div>
                         </div>
                     @endforelse
+                    <div class="mt-4">
+                        {{ $post->links() }}
+                    </div>
                 </div>
                 <div class="col-md-3">
                     <div class="border p-2">

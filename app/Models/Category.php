@@ -16,9 +16,9 @@ class Category extends Model
         'slug',
         'description',
         'image',
-        'mate_title',
-        'mate_description',
-        'mate_keyword',
+        'meta_title',
+        'meta_description',
+        'meta_keyword',
         'navbar_status',
         'status',
         'created_by',
@@ -33,5 +33,13 @@ class Category extends Model
     public function post()
     {
         return $this->hasMany(Post::class, 'category_id', 'id');
+    }
+
+    /**
+     * status: 1 = published (visible on the site), 0 = hidden.
+     */
+    public function scopePublished($query)
+    {
+        return $query->where('status', 1);
     }
 }

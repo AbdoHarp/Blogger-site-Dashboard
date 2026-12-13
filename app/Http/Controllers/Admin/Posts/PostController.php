@@ -14,13 +14,17 @@ class PostController extends Controller
 {
     public function index()
     {
-        $posts = Post::all();
+        $posts = Post::with('category')
+            ->when(request('search'), fn ($q, $search) => $q->where('name', 'like', '%' . $search . '%'))
+            ->latest()
+            ->paginate(15)
+            ->withQueryString();
         return view('admin/posts/index', compact('posts'));
     }
 
     public function create()
     {
-        $category = Category::where('status', '0')->get();
+        $category = Category::orderBy('name')->get();
         return view('admin/posts/create', compact('category'));
     }
     public function store(PostFormRequest $request)
@@ -45,7 +49,7 @@ class PostController extends Controller
     public function edit($post_id)
     {
         $posts = Post::findOrFail($post_id);
-        $category = Category::where('status', '0')->get();
+        $category = Category::orderBy('name')->get();
         return view('admin/posts/edit', compact('posts', 'category'));
     }
 

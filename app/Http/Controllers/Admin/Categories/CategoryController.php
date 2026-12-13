@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Admin\categories;
+namespace App\Http\Controllers\Admin\Categories;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\CategoryFormRequest;
@@ -16,7 +16,11 @@ class CategoryController extends Controller
 
     public function index()
     {
-        $category = Category::all();
+        $category = Category::query()
+            ->when(request('search'), fn ($q, $search) => $q->where('name', 'like', '%' . $search . '%'))
+            ->latest()
+            ->paginate(15)
+            ->withQueryString();
         return view('admin/category/index', compact('category'));
     }
 
@@ -35,14 +39,14 @@ class CategoryController extends Controller
         if ($request->hasFile('image')) {
             $category->image = $this->uploadImage($request->file('image'));
         }
-        $category->mate_title = $data['mate_title'];
-        $category->mate_description = $data['mate_description'];
-        $category->mate_keyword = $data['mate_keyword'];
+        $category->meta_title = $data['meta_title'];
+        $category->meta_description = $data['meta_description'];
+        $category->meta_keyword = $data['meta_keyword'];
         $category->navbar_status = $request->navbar_status == true ? '1' : '0';
         $category->status = $request->status == true ? '1' : '0';
         $category->created_by = Auth::user()->id;
         $category->save();
-        return redirect('admin/category')->with('message', 'Category Add Successfully');
+        return redirect('admin/category')->with('message', 'Category Added Successfully');
     }
 
     public function edit($category_id)
@@ -62,9 +66,9 @@ class CategoryController extends Controller
             $this->deleteImage($category->image);
             $category->image = $this->uploadImage($request->file('image'));
         }
-        $category->mate_title = $data['mate_title'];
-        $category->mate_description = $data['mate_description'];
-        $category->mate_keyword = $data['mate_keyword'];
+        $category->meta_title = $data['meta_title'];
+        $category->meta_description = $data['meta_description'];
+        $category->meta_keyword = $data['meta_keyword'];
         $category->navbar_status = $request->navbar_status == true ? '1' : '0';
         $category->status = $request->status == true ? '1' : '0';
         $category->update();
@@ -81,7 +85,7 @@ class CategoryController extends Controller
         $this->deleteImage($category->image);
         $category->post()->delete();
         $category->delete();
-        return redirect('admin/category')->with('message', 'Category Deleted With its posts Successfuly');
+        return redirect('admin/category')->with('message', 'Category and its posts deleted successfully');
     }
 
     /**

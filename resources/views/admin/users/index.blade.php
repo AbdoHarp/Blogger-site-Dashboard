@@ -1,11 +1,13 @@
 @extends('layouts.admin')
 
+@section('title', 'Users')
+
 @section('content')
     <div class="container-fluid px-4 mt-3 mb-3">
 
         <div class="card">
             <div class="card-header">
-                <h4>View Posts
+                <h4>View Users
                     <a href="{{ url('/admin/add_users') }}" class="btn btn-success btn-sm float-end">
                         Add User
                     </a>
@@ -20,12 +22,21 @@
                 @endif
 
                 <div>
-                    <table id="myDataTable" class="table table-bordered">
+                    <form method="GET" class="row g-2 mb-3">
+                        <div class="col-md-4">
+                            <input type="search" name="search" value="{{ request('search') }}" class="form-control"
+                                placeholder="Search users by name or email">
+                        </div>
+                        <div class="col-auto">
+                            <button type="submit" class="btn btn-primary">Search</button>
+                        </div>
+                    </form>
+                    <table class="table table-bordered">
                         <thead>
                             <tr>
                                 <th>ID</th>
                                 <th>User Name</th>
-                                <th>User E_mail</th>
+                                <th>Email</th>
                                 <th>Type</th>
                                 <th>Edit</th>
                                 <th>Delete</th>
@@ -56,6 +67,7 @@
                             @endforeach
                         </tbody>
                     </table>
+                    {{ $users->links() }}
                 </div>
             </div>
         </div>

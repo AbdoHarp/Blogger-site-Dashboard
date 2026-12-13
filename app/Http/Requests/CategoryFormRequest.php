@@ -3,63 +3,49 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 
 class CategoryFormRequest extends FormRequest
 {
-    /**
-     * Determine if the user is authorized to make this request.
-     */
     public function authorize(): bool
     {
         return true;
     }
 
     /**
-     * Get the validation rules that apply to the request.
-     *
-     * @return array<string, \Illuminate\Contracts\Validation\Rule|array|string>
+     * Normalise the slug before validating, so the unique check compares
+     * the same value that will be stored.
      */
+    protected function prepareForValidation(): void
+    {
+        if ($this->filled('slug')) {
+            $this->merge(['slug' => Str::slug($this->input('slug'))]);
+        }
+    }
+
     public function rules(): array
     {
         return [
-            'name' => [
-                'required',
-                'string',
-                'max:200'
-            ],
+            'name' => ['required', 'string', 'max:200'],
             'slug' => [
-                'required',
-                'string',
-                'max:200'
+                'required', 'string', 'max:200',
+                Rule::unique('categories', 'slug')->ignore($this->route('category_id')),
             ],
-            'description' => [
-                'required',
-            ],
-            'image' => [
-                'nullable',
-                'image',
-                'mimes:jpeg,jpg,png',
-                'max:2048'
-            ],
-            'mate_title' => [
-                'required',
-                'string',
-                'max:200'
-            ],
-            'mate_description' => [
-                'required',
-                'string',
-            ],
-            'mate_keyword' => [
-                'required',
-                'string',
-            ],
-            'navbar_status' => [
-                'nullable'
-            ],
-            'status' => [
-                'nullable'
-            ]
+            'description' => ['required', 'string'],
+            'image' => ['nullable', 'image', 'mimes:jpeg,jpg,png', 'max:2048'],
+            'meta_title' => ['required', 'string', 'max:200'],
+            'meta_description' => ['required', 'string'],
+            'meta_keyword' => ['required', 'string'],
+            'navbar_status' => ['nullable'],
+            'status' => ['nullable'],
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'slug.unique' => 'Another category already uses this slug.',
         ];
     }
 }

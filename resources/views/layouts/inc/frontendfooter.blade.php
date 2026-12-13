@@ -4,30 +4,23 @@
             <div class="col-md-6">
                 <h4>AbdelRahman Of Web It </h4>
                 <div class="underline"></div>
-                <p>
-                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Quaerat temporibus molestias quia
-                    debitis tempora reprehenderit nulla! Voluptate dolor esse facere debitis quasi voluptatibus
-                    praesentium aspernatur dignissimos. Facere unde aliquid eum?
-                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Quaerat temporibus molestias quia
-                    debitis tempora reprehenderit nulla! Voluptate dolor esse facere debitis quasi voluptatibus
-                    praesentium aspernatur dignissimos. Facere unde aliquid eum?
-                </p>
+                <p>{{ config('app.description') }}</p>
             </div>
             <div class="col-md-3">
                 <h5> Quick links </h5>
                 <div class="underline"></div>
-                <div><a href="" class="text-white">Home</a></div>
+                <div><a href="{{ url('/') }}" class="text-white">Home</a></div>
                 <div><a href="{{ url('/about') }}" class="text-white">About</a></div>
-                <div><a href="{{ url('https://www.facebook.com/profile.php?id=100010555934168') }}" class="text-white">Contact Us</a></div>
+                <div><a href="https://www.facebook.com/profile.php?id=100010555934168" class="text-white">Contact Us</a></div>
             </div>
             <div class="col-md-3">
                 <h5> Follow Us On </h5>
                 <div class="underline"></div>
-                <div><a href="{{ url('https://www.linkedin.com/in/abdelrahman-harp-234202229/') }}"
+                <div><a href="https://www.linkedin.com/in/abdelrahman-harp-234202229/"
                         class="text-white">Linkedin</a></div>
-                <div><a href="{{ url('https://www.facebook.com/profile.php?id=100010555934168') }}"
+                <div><a href="https://www.facebook.com/profile.php?id=100010555934168"
                         class="text-white">Facebook</a></div>
-                <div><a href="{{ url('https://www.instagram.com/abdoharp12/') }}" class="text-white">Instagrem</a></div>
+                <div><a href="https://www.instagram.com/abdoharp12/" class="text-white">Instagram</a></div>
             </div>
         </div>
     </div>
@@ -37,8 +30,7 @@
         <p class="mb-0">
             &copy; Copyright At : <a href="https://www.linkedin.com/in/abdelrahman-harp-234202229/">AbdelRahman Of Web
                 IT</a>
-            All right reserved.
-            Designed and Developed by AbdelRahman of Web IT {{ date('d-m-Y') }}.
+            All rights reserved {{ date('Y') }}.
         </p>
     </div>
 </div>

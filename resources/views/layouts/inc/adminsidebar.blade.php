@@ -7,10 +7,10 @@
                     <div class="sb-nav-link-icon"><i class="fas fa-tachometer-alt"></i></div>
                     Dashboard
                 </a>
-                <div class="sb-sidenav-menu-heading">Interface</div>
+                <div class="sb-sidenav-menu-heading">Content</div>
                 <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapseLayouts"
                     aria-expanded="false" aria-controls="collapseLayouts">
-                    <div class="sb-nav-link-icon"><i class="fas fa-columns"></i></div>
+                    <div class="sb-nav-link-icon"><i class="fas fa-folder"></i></div>
                     Categories
                     <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
                 </a>
@@ -21,9 +21,9 @@
                         <a class="nav-link" href="{{ url('/admin/category') }}">View Categories</a>
                     </nav>
                 </div>
-                <a class="nav-link " data-bs-toggle="collapse" data-bs-target="#collapsepost" aria-expanded="false"
+                <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapsepost" aria-expanded="false"
                     aria-controls="collapsepost">
-                    <div class="sb-nav-link-icon"><i class="fas fa-columns"></i></div>
+                    <div class="sb-nav-link-icon"><i class="fas fa-file-alt"></i></div>
                     Posts
                     <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
                 </a>
@@ -34,9 +34,9 @@
                         <a class="nav-link " href="{{ url('/admin/post') }}">View Posts</a>
                     </nav>
                 </div>
-                <a class="nav-link " data-bs-toggle="collapse" data-bs-target="#collapseuser" aria-expanded="false"
+                <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapseuser" aria-expanded="false"
                     aria-controls="collapseuser">
-                    <div class="sb-nav-link-icon"><i class="fas fa-columns"></i></div>
+                    <div class="sb-nav-link-icon"><i class="fas fa-users"></i></div>
                     Users
                     <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
                 </a>
@@ -47,20 +47,16 @@
                         <a class="nav-link " href="{{ url('/admin/users') }}">View Users</a>
                     </nav>
                 </div>
-                <div class="sb-sidenav-menu-heading">Addons</div>
-                <a class="nav-link" href="charts.html">
-                    <div class="sb-nav-link-icon"><i class="fas fa-chart-area"></i></div>
-                    Charts
-                </a>
-                <a class="nav-link" href="tables.html">
-                    <div class="sb-nav-link-icon"><i class="fas fa-table"></i></div>
-                    Tables
+                <div class="sb-sidenav-menu-heading">Site</div>
+                <a class="nav-link" href="{{ url('/') }}" target="_blank">
+                    <div class="sb-nav-link-icon"><i class="fas fa-globe"></i></div>
+                    View Site
                 </a>
             </div>
         </div>
         <div class="sb-sidenav-footer">
             <div class="small">Logged in as:</div>
-            Start Bootstrap
+            {{ Auth::user()->name }}
         </div>
     </nav>
 </div>

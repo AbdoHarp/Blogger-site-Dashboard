@@ -1,8 +1,9 @@
 <?php
 
-use App\Http\Controllers\Admin\categories\CategoryController;
+use App\Http\Controllers\Admin\Categories\CategoryController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\Posts\PostController;
+use App\Http\Controllers\Admin\UploadController;
 use App\Http\Controllers\Admin\User\UsersController;
 use App\Http\Controllers\Frontend\FrontendController;
 use Illuminate\Support\Facades\Auth;
@@ -19,20 +20,13 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-// Route::get('/', function () {
-//     return view('welcome');
-// });
-
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 
 Route::get('/', [FrontendController::class, 'index']);
 Route::get('/tutorial/{category_slug}', [FrontendController::class, 'viewcategory']);
 Route::get('/tutorial/{category_slug}/{post_slug}', [FrontendController::class, 'viewpost']);
 
-// route for statk About page
 Route::get('/about', [FrontendController::class, 'aboutIndex']);
-
-
 
 Route::prefix('admin')->middleware(['auth', 'theAdmin'])->group(function () {
     Route::controller(DashboardController::class)->group(function () {
@@ -54,6 +48,7 @@ Route::prefix('admin')->middleware(['auth', 'theAdmin'])->group(function () {
         Route::put('/edit_post/{post_id}', 'update');
         Route::delete('/delete_post/{post_id}', 'destroy');
     });
+    Route::post('/upload_image', [UploadController::class, 'image']);
     Route::controller(UsersController::class)->group(function () {
         Route::get('/users', 'index');
         Route::get('/add_users', 'create');
@@ -63,7 +58,5 @@ Route::prefix('admin')->middleware(['auth', 'theAdmin'])->group(function () {
         Route::delete('/delete_users/{users_id}', 'destroy');
     });
 });
-
-
 
 Auth::routes();

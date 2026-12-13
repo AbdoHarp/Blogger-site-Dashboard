@@ -28,7 +28,7 @@
                     @method('PUT')
                     <div class="mb-3">
                         <label for="">User Name</label>
-                        <input type="text" value="{{ $editusers->name }}" class="form-control" name="name">
+                        <input type="text" value="{{ old('name', $editusers->name) }}" class="form-control" name="name">
                     </div>
                     <div class="mb-3">
                         <label for="">User Email</label>
@@ -42,8 +42,8 @@
                         <label>Select Role</label>
                         <select name="role_as" class="form-control">
                             <option value="">select Role</option>
-                            <option value="0" {{ $editusers->role_as == '0' ? 'selected' : '' }}>User</option>
-                            <option value="1" {{ $editusers->role_as == '1' ? 'selected' : '' }}>Admin</option>
+                            <option value="0" @selected(old('role_as', (string) $editusers->role_as) === '0')>User</option>
+                            <option value="1" @selected(old('role_as', (string) $editusers->role_as) === '1')>Admin</option>
                         </select>
                     </div>
                     <div class="mb-3">

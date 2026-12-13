@@ -13,7 +13,13 @@ class UsersController extends Controller
 {
     public function index()
     {
-        $users = User::all();
+        $users = User::query()
+            ->when(request('search'), fn ($q, $search) => $q->where(fn ($q) => $q
+                ->where('name', 'like', '%' . $search . '%')
+                ->orWhere('email', 'like', '%' . $search . '%')))
+            ->latest()
+            ->paginate(15)
+            ->withQueryString();
         return view('admin/users/index', compact('users'));
     }
 

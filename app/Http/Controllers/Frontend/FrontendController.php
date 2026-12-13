@@ -19,33 +19,47 @@ class FrontendController extends Controller
     // show All data in home page
     public function index()
     {
-        $all_category = Category::where('status', '0')->get();
-        $latest_posts = Post::where('status', '0')->orderBy('created_at', 'DESC')->get()->take('15');
+        $all_category = Category::published()->get();
+        $latest_posts = Post::published()
+            ->whereHas('category', fn ($q) => $q->published())
+            ->with('category')
+            ->latest()
+            ->take(15)
+            ->get();
         return view('frontend/index', compact('all_category', 'latest_posts'));
     }
 
 
     public function viewcategory(string $category_slug)
     {
-        $category = Category::where('slug', $category_slug)->where('status', '0')->first();
+        $category = Category::published()->where('slug', $category_slug)->first();
         if (!$category) {
             return redirect('/')->with('message', 'Could not find this category');
         }
-        $post = Post::where('category_id', $category->id)->where('status', '0')->get();
+        $post = Post::published()
+            ->where('category_id', $category->id)
+            ->with('user')
+            ->latest()
+            ->paginate(10);
         return view('frontend/post/index', compact('post', 'category'));
     }
 
     public function viewpost(string $category_slug, string $post_slug)
     {
-        $category = Category::where('slug', $category_slug)->where('status', '0')->first();
+        $category = Category::published()->where('slug', $category_slug)->first();
         if (!$category) {
             return redirect('/')->with('message', 'Could not find this post');
         }
-        $post = Post::where('category_id', $category->id)->where('slug', $post_slug)->where('status', '0')->first();
+        $post = Post::published()->where('category_id', $category->id)->where('slug', $post_slug)->with(['category', 'user'])->first();
         if (!$post) {
             return redirect('/')->with('message', 'Could not find this post');
         }
-        $latest_post = Post::where('category_id', $category->id)->where('status', '0')->orderBy('created_at', 'DESC')->get()->take(15);
+        $latest_post = Post::published()
+            ->where('category_id', $category->id)
+            ->with('category')
+            ->latest()
+            ->take(15)
+            ->get();
         return view('frontend/post/view', compact('post', 'latest_post'));
     }
 }
